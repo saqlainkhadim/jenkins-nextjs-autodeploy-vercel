@@ -11,6 +11,7 @@ pipeline {
             steps {
                 bat '''
                     cd /d D:\\Work\\my-app
+                    git config --global --add safe.directory D:/Work/my-app
                     git pull
                 '''
             }
