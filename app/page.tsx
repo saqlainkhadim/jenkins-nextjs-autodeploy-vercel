@@ -6,6 +6,7 @@ export default function Home() {
       hello world
       new changes
       new changes 2
+      new changes 3
     </div>
   );
 }
