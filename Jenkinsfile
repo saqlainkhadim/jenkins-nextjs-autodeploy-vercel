@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -6,24 +7,45 @@ pipeline {
     }
 
     stages {
-        stage('Install') {
+        stage('Git Pull') {
             steps {
-                bat 'npm install'
+                bat '''
+                    cd /d D:\\Work\\my-app
+                    git pull
+                '''
             }
         }
+
+        stage('Install') {
+            steps {
+                bat '''
+                    cd /d D:\\Work\\my-app
+                    npm install
+                '''
+            }
+        }
+
         stage('Test') {
             steps {
                 echo 'Skipping tests - no test script found'
             }
         }
+
         stage('Build') {
             steps {
-                bat 'npm run build'
+                bat '''
+                    cd /d D:\\Work\\my-app
+                    npm run build
+                '''
             }
         }
+
         stage('Deploy') {
             steps {
-                bat 'npx vercel --prod --yes --token=%VERCEL_TOKEN%'
+                bat '''
+                    cd /d D:\\Work\\my-app
+                    npx vercel --prod --yes --token=%VERCEL_TOKEN%
+                '''
             }
         }
     }
