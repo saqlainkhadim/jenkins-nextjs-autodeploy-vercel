@@ -5,6 +5,7 @@ export default function Home() {
     <div className="flex flex-col flex-1 items-center justify-center ">
       hello world
       new changes
+      new changes 2
     </div>
   );
 }
